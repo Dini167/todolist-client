@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import service from './service.js';
+import Login from './Login.js';
 
 function App() {
+
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem('token'));
   const [newTodo, setNewTodo] = useState("");
   const [todos, setTodos] = useState([]);
 
@@ -28,8 +31,12 @@ function App() {
   }
 
   useEffect(() => {
-    getTodos();
-  }, []);
+    if (isLoggedIn) getTodos();
+  }, [isLoggedIn]);
+
+  if (!isLoggedIn) {
+    return <Login onLogin={() => setIsLoggedIn(true)} />;
+  }
 
   return (
     <section className="todoapp">
