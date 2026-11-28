@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-axios.defaults.baseURL = "http://localhost:5002";
+axios.defaults.baseURL = process.env.REACT_APP_API_URL;
 
 // מצרף את הטוקן לכל בקשה
 axios.interceptors.request.use(config => {
